@@ -1,0 +1,23 @@
+{
+  "build_id": "512c974d245b019a4e4abf14",
+  "capabilities": [
+    "store.load@1",
+    "store.save@1"
+  ],
+  "components": [],
+  "dependencies": [
+    {
+      "module_id": "com.porbit.envaco.lesson",
+      "version": "^1"
+    }
+  ],
+  "functions": [],
+  "module_id": "com.porbit.envaco.course.g2",
+  "platforms": [],
+  "runtime_min_version": "2.3.0",
+  "sha256": "4b3b1b098bdb1b06302b1c7e88657eae37b8d7c2f0a5c386d4845ed55c3b1c48",
+  "signer_key_id": "35da97ad00d95be4",
+  "size": 32224,
+  "url": "https://raw.githubusercontent.com/porbit/envaco-release/main/com.porbit.envaco.course.g2-1.2.0.uim",
+  "version": "1.2.0"
+}

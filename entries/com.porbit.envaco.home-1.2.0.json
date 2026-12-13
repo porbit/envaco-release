@@ -1,0 +1,66 @@
+{
+  "build_id": "8c58751ae5ea7ae8d13bebc2",
+  "capabilities": [
+    "store.load@1",
+    "store.save@1",
+    "tutor.speak@1"
+  ],
+  "components": [
+    "envaco.picture@1"
+  ],
+  "dependencies": [
+    {
+      "module_id": "com.porbit.envaco.parent",
+      "version": "^1"
+    },
+    {
+      "module_id": "com.porbit.envaco.lesson",
+      "version": "^1"
+    },
+    {
+      "module_id": "com.porbit.envaco.course.k",
+      "version": "^1"
+    },
+    {
+      "module_id": "com.porbit.envaco.course.g1",
+      "version": "^1"
+    },
+    {
+      "module_id": "com.porbit.envaco.course.g2",
+      "version": "^1"
+    },
+    {
+      "module_id": "com.porbit.envaco.course.g3",
+      "version": "^1"
+    },
+    {
+      "module_id": "com.porbit.envaco.course.g4",
+      "version": "^1"
+    },
+    {
+      "module_id": "com.porbit.envaco.course.g5",
+      "version": "^1"
+    },
+    {
+      "module_id": "com.porbit.envaco.course.g6",
+      "version": "^1"
+    },
+    {
+      "module_id": "com.porbit.envaco.course.g7",
+      "version": "^1"
+    },
+    {
+      "module_id": "com.porbit.envaco.course.g8",
+      "version": "^1"
+    }
+  ],
+  "functions": [],
+  "module_id": "com.porbit.envaco.home",
+  "platforms": [],
+  "runtime_min_version": "2.3.0",
+  "sha256": "29edc34983fce42cefd26949588f8f1b6d07702cae199ad9ad57c238a7e79f21",
+  "signer_key_id": "35da97ad00d95be4",
+  "size": 14544,
+  "url": "https://raw.githubusercontent.com/porbit/envaco-release/main/com.porbit.envaco.home-1.2.0.uim",
+  "version": "1.2.0"
+}

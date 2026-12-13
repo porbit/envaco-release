@@ -1,0 +1,25 @@
+{
+  "build_id": "16b4405e33eff7a8ea91de60",
+  "capabilities": [
+    "tutor.speak@1",
+    "tutor.listen@1",
+    "tutor.replay@1",
+    "tutor.cheer@1",
+    "store.save@1"
+  ],
+  "components": [
+    "envaco.picture@1",
+    "envaco.trace@1",
+    "envaco.scene@1"
+  ],
+  "dependencies": [],
+  "functions": [],
+  "module_id": "com.porbit.envaco.lesson",
+  "platforms": [],
+  "runtime_min_version": "2.3.0",
+  "sha256": "385d45e2ea7d424e6f1498b1bfb39df0a8747115b6793420fca8b6b1b6fdd767",
+  "signer_key_id": "35da97ad00d95be4",
+  "size": 65535,
+  "url": "https://raw.githubusercontent.com/porbit/envaco-release/main/com.porbit.envaco.lesson-1.2.0.uim",
+  "version": "1.2.0"
+}

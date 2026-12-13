@@ -1,0 +1,19 @@
+{
+  "com.porbit.envaco": {
+    "start": "com.porbit.envaco.home",
+    "modules": [
+      "com.porbit.envaco.lesson",
+      "com.porbit.envaco.course.g1",
+      "com.porbit.envaco.course.g2",
+      "com.porbit.envaco.course.g3",
+      "com.porbit.envaco.course.g4",
+      "com.porbit.envaco.course.g5",
+      "com.porbit.envaco.course.g6",
+      "com.porbit.envaco.course.g7",
+      "com.porbit.envaco.course.g8",
+      "com.porbit.envaco.course.k",
+      "com.porbit.envaco.parent",
+      "com.porbit.envaco.home"
+    ]
+  }
+}

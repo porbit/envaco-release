@@ -1,0 +1,17 @@
+{
+  "build_id": "589dc5772562f734d3b17093",
+  "capabilities": [
+    "store.save@1"
+  ],
+  "components": [],
+  "dependencies": [],
+  "functions": [],
+  "module_id": "com.porbit.envaco.parent",
+  "platforms": [],
+  "runtime_min_version": "2.3.0",
+  "sha256": "a662829f5eff9b9704e4cba2cba9a3f88fa6e71cdd195eb9687f53357f21f128",
+  "signer_key_id": "35da97ad00d95be4",
+  "size": 9622,
+  "url": "https://raw.githubusercontent.com/porbit/envaco-release/main/com.porbit.envaco.parent-1.2.0.uim",
+  "version": "1.2.0"
+}
