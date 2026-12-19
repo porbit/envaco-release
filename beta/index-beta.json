@@ -1,0 +1,6 @@
+{
+  "format": 1,
+  "key_id": "35da97ad00d95be4",
+  "signature": "2bb87461a2853962589c1ad2f473ce193427c9774fd0917d4ba7d86bbbcfd660eb1afeee99b2927d1a5b83f3dd46e61a02c2f567d9b74145c510eb958a3ca505",
+  "index": "{\"format\":1,\"channel\":\"beta\",\"sequence\":1797673253,\"issued_at\":1797673253,\"expires_at\":1800265253,\"modules\":[{\"module_id\":\"com.porbit.envaco.course.g3\",\"version\":\"1.2.1\",\"url\":\"https://porbit.github.io/envaco-release/beta/com.porbit.envaco.course.g3-1.2.1.uim\",\"sha256\":\"132ccb1ad21aadfc4a28df2e608f60d72605835f3770317e2002fe58db35b4cd\",\"size\":72368,\"runtime_min_version\":\"2.3.0\",\"platforms\":[],\"capabilities\":[\"store.load@1\",\"store.save@1\"],\"build_id\":\"f832138804869d22958e4893\",\"signer_key_id\":\"35da97ad00d95be4\",\"rollout_percent\":null,\"dependencies\":[{\"module_id\":\"com.porbit.envaco.lesson\",\"version\":\"^1\"}]}]}"
+}
