@@ -1,17 +1,35 @@
 # Envaco — kho phát hành module
 
-Kho **công khai** chứa các gói `.uim` đã ký và chỉ mục production cho Envaco. Mã nguồn module và nội dung biên soạn nằm tại dự án `porbit/envaco`; đây là kho artifact, không phải nguồn biên soạn. Không đưa khóa bí mật, dữ liệu người dùng hoặc nội dung riêng tư lên kho này.
+Kho **công khai, chỉ đọc** chứa các gói module `.uim` đã ký và chỉ mục production của app Envaco. Danh sách dễ đọc: https://porbit.github.io/envaco-release/
 
-## Phát hành thay đổi
+| Thứ | Địa chỉ |
+|---|---|
+| Chỉ mục đã ký (app đọc) | `https://porbit.github.io/envaco-release/index-production.json` |
+| Khóa ký production | `35da97ad00d95be4` (khóa công khai: repo nguồn `porbit/envaco`, `keys/production.pub`) |
+| Kênh | `production` |
 
-Điều kiện: `uim` tương thích, Git đã xác thực có quyền push, checkout Envaco và kho này đặt cạnh nhau; khóa production được bảo quản tại `/Volumes/Demo/dev/app-config/envaco/uim-signing/production.secret`. Có thể chỉ định đường dẫn bằng `ENVACO_SOURCE` và `UIM_RELEASE_KEY`. Không đưa khóa vào kho hoặc log.
+## App dùng kho này thế nào
 
-1. Sửa module trong checkout Envaco, tăng **phiên bản module** theo quy ước dự án và chạy kiểm thử liên quan. Các artifact đã phát hành bất biến; không sửa nội dung dưới cùng ID và phiên bản.
-2. Từ checkout kho này, phát hành tất cả module: `./scripts/publish.sh`. Hoặc chỉ một module: `./scripts/publish.sh com.porbit.envaco.home`. Lệnh kiểm tra checkout sạch, đồng bộ `origin/main` theo fast-forward, dry-run, kiểm thử và ký, rồi commit/push artifact. Đọc output và kiểm tra thành công trên GitHub; push thất bại để lại commit cục bộ, không xóa hoặc force-push.
-3. Nếu có thay đổi phụ thuộc giữa các module hoặc manifest app, phát hành đồng bộ tất cả module và kiểm tra tương thích. Đừng coi phát hành một module độc lập là nghiệm thu tích hợp.
+- App Envaco **1.1.0 trở lên** chỉ tải bản mới của **module khóa học** `com.porbit.envaco.course.*` (bài học, từ vựng, nội dung). `home`, `lesson`, `parent` (luồng dạy, cổng phụ huynh) chỉ đổi khi phát hành bản app mới qua App Review.
+- Trên máy, trước khi dùng: kiểm chữ ký chỉ mục và gói, SHA-256, kích thước, kênh, hạn, chống hạ cấp; gói không được xin thêm quyền hay thành phần so với bản trong app, chỉ được mở module dạy học. Bản mới dùng từ **lần mở app sau**; lỗi trước màn hình đầu thì tự quay về bản cũ.
+- Yêu cầu tải là GET tĩnh qua HTTPS, không cookie, không tham số, không định danh thiết bị. Không có mạng thì app vẫn học bình thường.
+- Hình ảnh và âm thanh nằm sẵn trong app, không tải qua kho này.
 
-Chỉ mục công khai: `https://raw.githubusercontent.com/porbit/envaco-release/main/index-production.json`. Chữ ký và nội dung được tạo bằng `uim app release`; khóa công khai được quản lý trong repo nguồn Envaco. Chỉ mục hết hạn sau 365 ngày kể từ lúc phát hành: theo dõi bằng `uim index status --help` và ký lại trước khi hết hạn. Hủy/rollback phải dùng cơ chế `uim app release --revoke` theo hướng dẫn SDK, không sửa hay xóa thủ công các artifact đã phát hành.
+Gói `.uim` là nội dung khai báo (màn hình, bài học, bản dịch) do runtime trong app thông dịch, không chứa mã thực thi gốc.
 
-## Giới hạn
+## Phát hành (người bảo trì)
 
-Ứng dụng build 1 đã gửi Apple có `update_index_url` rỗng: **chưa tự tải cập nhật từ kho này**. Để bật OTA cần build app mới có URL, kiểm thử thiết bị, chính sách Apple và quy trình phát hành riêng. Tranh/âm thanh trong `media/` được đóng gói cùng app, không nằm trong gói cập nhật module này. Nội dung công khai ở đây có thể được bất kỳ ai tải về.
+Điều kiện: `uim`, quyền push vào kho, checkout `porbit/envaco` đặt cạnh kho này, khóa production tại `/Volumes/Demo/dev/app-config/envaco/uim-signing/production.secret` (hoặc biến `UIM_RELEASE_KEY`). Không đưa khóa vào kho hay log.
+
+1. Sửa nội dung trong `porbit/envaco` (`content/`), chạy `node tools/build-courses.mjs`, **tăng phiên bản module** và chạy kiểm thử.
+2. Trong kho này: `./scripts/publish.sh com.porbit.envaco.course.g3` (một module) hoặc `./scripts/publish.sh` (tất cả).
+   Script kiểm checkout sạch, đồng bộ `main`, dry-run, kiểm thử, ký, **từ chối nếu gói đã phát hành bị đổi**, kiểm chữ ký chỉ mục, cập nhật `index.html`, rồi commit và push.
+3. GitHub Pages cập nhật sau vài phút; app nhận ở lần mở kế tiếp có mạng.
+
+Phát hành dần: `uim app release … --rollout 10` (10% thiết bị). Thu hồi: `uim app release … --revoke <id>@<version>:<lý do>`; thiết bị chặn bản đó và quay về bản khỏe trước. Không sửa hay xóa thủ công gói đã phát hành.
+
+**Hạn chỉ mục:** 365 ngày kể từ lần ký gần nhất (xem `index.html`). Ký lại trước hạn bằng `./scripts/publish.sh` (không cần đổi module).
+
+## Bảo vệ kho
+
+Nhánh `main` có ruleset: không force-push, không xóa nhánh. Chỉ người bảo trì có quyền ghi; mọi người khác chỉ đọc.

@@ -20,6 +20,6 @@
   "sha256": "385d45e2ea7d424e6f1498b1bfb39df0a8747115b6793420fca8b6b1b6fdd767",
   "signer_key_id": "35da97ad00d95be4",
   "size": 65535,
-  "url": "https://raw.githubusercontent.com/porbit/envaco-release/main/com.porbit.envaco.lesson-1.2.0.uim",
+  "url": "https://porbit.github.io/envaco-release/com.porbit.envaco.lesson-1.2.0.uim",
   "version": "1.2.0"
 }
